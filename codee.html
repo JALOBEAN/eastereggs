@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easter Eggs Vault</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      background-color: #0d0d0d;
+      border: 1px solid #262626;
+      border-radius: 14px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 750px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    button {
+      background-color: #1f1f1f;
+      color: #ffffff;
+      border: 1px solid #333333;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #2e2e2e;
+    }
+
+    /* Scrollable text box showing all items */
+    textarea {
+      width: 100%;
+      height: 520px;
+      background-color: #141414;
+      color: #e5e5e5;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #555555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Easter Eggs</h1>
+      <button id="copyBtn">Copy All</button>
+    </div>
+
+    <!-- All Easter eggs display inside this text box -->
+    <textarea id="eggTextBox" readonly></textarea>
+  </div>
+
+  <script>
+    const myEasterEggs = [
+      "Inside Out (buttons appear behind the word 'behind')",
+      "Baguette (click the baguette button/logo)",
+      "Pikachu (Look at Pokémon)",
+      "Google in 1998 (Type it)",
+      "Do a barrel roll (Type it)",
+      "Askew (Type it)",
+      "Roblox (Type it and click the blue smiley face, then click to put stickers)",
+      "Minecraft (Type it and click the dirt block to mine the screen)",
+      "Pokemon (Type it, click the ball, and look for Pokemon)",
+      "Katamari [might be dead] (Type it, click the button next to it, and a ball sticks everything)",
+      "Splatoon (Type and click the button and splat paint)",
+      "Cha-cha slide (Click buttons to mimic)",
+      "Meteorite",
+      "Mario",
+      "Google Gravity",
+      "67",
+      "Sonic the Hedgehog",
+      "Dog",
+      "Cat",
+      "Ingenuity helicopter",
+      "DVD Screensaver",
+      "Shooting star",
+      "Paddington",
+      "Issac Newton",
+      "Anagram",
+      "Conway's game of life",
+      "Chicxulub",
+      "Mean Girls",
+      "Angine de poitrine Band",
+      "Recursion",
+      "World's Best Boss",
+      "Festivus",
+      "Dart Asteroid",
+      "Googly eyes",
+      "2025 pn7",
+      "Odyssey",
+      "Bletchley Park",
+      "The One Ring",
+      "Aurora Borealis",
+      "Best font ever",
+      "Emoji kitchen",
+      "Solar Eclipse",
+      "Drop Bear",
+      "Webdriver Torso",
+      "Spider-Man: Brand New Day",
+      "Toy Story 5",
+      "Disclosure Day",
+      "Acceleration",
+      "Doctor Who",
+      "Boids",
+      "https://google.com",
+      "Impact Font",
+      "Holi",
+      "https://google.com",
+      "https://google.com",
+      "Green Hill Zone (click the Sonic 25 times)",
+      "Fall Season",
+      "Spring equinox",
+      "Stranger Things",
+      "RRR",
+      "cordyceps (you will see a button)",
+      "Leo Zodiac",
+      "Georges seurat",
+      "Forrest Gump",
+      "Silksong",
+      "The devil wears prada 2",
+      "The Amazing Digital Circus",
+      "Animal sounds",
+      "Naruto",
+      "Maned wolf",
+      "Dinner for One",
+      "Cars2",
+      "Zelda",
+      "Snowball",
+      "Fat bear",
+      "halloween",
+      "New Year's.",
+      "Heated rivalry",
+      "Edmund fitzgerald",
+      "Dutch angle",
+      "Zelda ocarina of time",
+      "Avengers Doomsday",
+      "Unicode: U1F3CE - Race car (UTF-8: d83cdfce)",
+      "Unicode: U1F92F - Exploding head (UTF-8: F0 9F A4 AF)",
+      "Unicode: U1F600 - Grinning face (UTF-8: F0 9F 98 80)",
+      "Unicode: U1F972 - Smiling face with tear (UTF-8: F0 9F A5 B2)",
+      "Unicode: U1F923 - Rolling on the floor laughing face (UTF-8: F0 9F A4 A3)",
+      "Unicode: U1F602 - Face with tears of joy (UTF-8: F0 9F 98 82)",
+      "Unicode: U1F605 - Grinning face with sweat (UTF-8: F0 9F 98 85)",
+      "Unicode: U1F979 - Smiling face holding back tears (UTF-8: F0 9F A5 B9)",
+      "Unicode: U+1F606 - Grinning face with squinting eyes (UTF-8: F0 9F 98 86)",
+      "Unicode: U+1F601 - Beaming face with smiling eyes (UTF-8: F0 9F 98 81)",
+      "Unicode: U+1F604 - Grinning face with smiling eyes (UTF-8: F0 9F 98 84)",
+      "Unicode: 1f9ab - Beaver",
+      "Unicode: U+e2345 - BOX",
+      "Unicode: u1f6ab - ERROR",
+      "https://youtube.com (YouTube)",
+      "301 views (YouTube)",
+      "Area 51 (Google Maps - hang Pegman over the location)",
+      "Kennedy Space center (Google Maps - hang Pegman over the location)",
+      "Buckingham Palace (Google Maps - hang Pegman over the location)",
+      "Technoblade (YouTube)",
+      "Google earth flight simulator",
+      "F to smash the board (Chess.com Easter egg)",
+      "T to throw a piece (Chess.com Easter egg)",
+      "B for boxing glove (Chess.com Easter egg)",
+      "X is to flip perspective (Chess.com Easter egg)",
+      "Z is to zoom (Chess.com Easter egg)",
+      "Green Arrows/Squares: Hold Shift + Right-Click (Chess.com Easter egg)",
+      "Red Arrows/Squares: Hold letter keys (or Cmd on Mac) + Right-Click (Chess.com Easter egg)",
+      "Blue Arrows/Squares: Hold Alt (or Option on Mac) + Right-Click (Chess.com Easter egg)",
+      "Yellow Arrows/Squares: Hold ctrl (or Option on Mac) + Right-Click (Chess.com Easter egg)"
+    ];
+
+    const totalEggs = Math.max(100, myEasterEggs.length);
+    const textBox = document.getElementById("eggTextBox");
+    const copyBtn = document.getElementById("copyBtn");
+    const headerTitle = document.querySelector(".header h1");
+
+    // Update header count automatically
+    headerTitle.textContent = `Easter Eggs (${myEasterEggs.length} / ${totalEggs})`;
+
+    // Build all numbered lines and display them in the text box
+    const lines = [];
+    for (let i = 0; i < totalEggs; i++) {
+      const content = myEasterEggs[i] || "[Empty slot]";
+      lines.push(`${i + 1}. ${content}`);
+    }
+    textBox.value = lines.join("\n");
+
+    // Copy all text button
+    copyBtn.addEventListener("click", () => {
+      textBox.select();
+      navigator.clipboard.writeText(textBox.value);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy All"), 1500);
+    });
+  </script>
+
+</body>
+</html>
